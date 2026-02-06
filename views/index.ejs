@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Fast Food Sayti</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+	<header>
+		<h1>🍔 Fast Food Menyu</h1>
+	</header>
+
+	<main class="container">
+		<section class="add-section">
+			<h2>Yangi taom qo'shish</h2>
+			<form action="/products" method="POST">
+				<input type="text" name="name" placeholder="Taom nomi" required>
+				<input type="number" name="price" placeholder="Narxi" required>
+				<button type="submit">Qo'shish</button>
+			</form>
+		</section>
+
+		<hr>
+
+		<section class="menu-section">
+			<h2>Mavjud taomlar</h2>
+			<div class="product-grid">
+				<% products.forEach(product=> { %>
+					<div class="card">
+						<h3>
+							<%= product.name %>
+						</h3>
+						<p>
+							<%= product.price %> so'm
+						</p>
+						<button onclick="deleteFood('<%= product.id %>')">O'chirish</button>
+					</div>
+					<% }) %>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		async function deleteFood(id) {
+			if (confirm('O\'chirilsinmi?')) {
+				await fetch('/products/' + id, { method: 'DELETE' })
+				location.reload()
+			}
+		}
+	</script>
+</body>
+
+</html>
